@@ -1,7 +1,9 @@
-import os
+import argparse
 from dotenv import load_dotenv
 from google import genai
-import argparse
+from google.genai import types
+import os
+
 
 
 def main():
@@ -11,11 +13,15 @@ def main():
         raise RuntimeError("API key was not found!")
 
     client = genai.Client(api_key=api_key)
+
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="Need user prompt as argument")
     args = parser.parse_args()
 
-    response = client.models.generate_content(model="gemini-2.5-flash", contents=args.user_prompt)
+    messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
+
+    response = client.models.generate_content(
+    model="gemini-2.5-flash", contents=messages)
     if response.usage_metadata is not None:
         print("Prompt tokens: " + str(response.usage_metadata.prompt_token_count) + "\n" + "Response tokens: " + str(response.usage_metadata.candidates_token_count))
     else:
