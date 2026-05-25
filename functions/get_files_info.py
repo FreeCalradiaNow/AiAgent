@@ -15,4 +15,4 @@ def get_files_info(working_directory, directory="."):
 		else:
 			return (f'Success: "{directory}" is within the working directory')
 	except Exception as e:
-		return e
+		return f'Error: {e}'
